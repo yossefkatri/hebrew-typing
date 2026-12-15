@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מאמן הקלדה עיוורת בעברית</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>⌨️ מאמן הקלדה עיוורת בעברית</h1>
+    <div class="options">
+      <label><input type="checkbox" id="optHideKeyboard"> מצב עיוור (הסתר מקלדת)</label>
+      <label><input type="checkbox" id="optFingerHint" checked> רמז אצבע</label>
+      <label><input type="checkbox" id="optHeatmap"> מפת שגיאות</label>
+    </div>
+  </header>
+
+  <main>
+    <aside id="lessons">
+      <h2>שיעורים</h2>
+      <ol id="lessonList"></ol>
+      <h2>מקשים חלשים</h2>
+      <div id="weakKeys" class="weak-keys"></div>
+      <button id="resetStats" class="link-btn">איפוס סטטיסטיקה</button>
+    </aside>
+
+    <section id="trainer">
+      <div class="lesson-head">
+        <h2 id="lessonTitle"></h2>
+        <p id="lessonDesc"></p>
+      </div>
+
+      <div id="layoutWarning" class="warning hidden">
+        המקלדת שלך במצב אנגלית – החלף לעברית (Alt+Shift). בינתיים אני מתרגם לפי מיקום המקש.
+      </div>
+
+      <div class="stats">
+        <div><span id="statWpm">0</span><small>מילים לדקה</small></div>
+        <div><span id="statAcc">100%</span><small>דיוק</small></div>
+        <div><span id="statTime">0:00</span><small>זמן</small></div>
+        <div><span id="statProgress">0%</span><small>התקדמות</small></div>
+      </div>
+
+      <div id="textBox" class="text-box" tabindex="0"></div>
+      <p id="fingerHint" class="finger-hint"></p>
+
+      <div id="keyboard" class="keyboard" dir="ltr"></div>
+
+      <div class="controls">
+        <button id="btnRestart">התחל מחדש (Esc)</button>
+        <button id="btnNext">שיעור הבא ←</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="resultTitle">כל הכבוד!</h2>
+      <div class="result-grid">
+        <div><span id="resWpm"></span><small>מילים לדקה</small></div>
+        <div><span id="resAcc"></span><small>דיוק</small></div>
+        <div><span id="resTime"></span><small>זמן</small></div>
+      </div>
+      <p id="resMsg"></p>
+      <p id="resWeak"></p>
+      <div class="controls">
+        <button id="resAgain">שוב (Enter)</button>
+        <button id="resNext">לשיעור הבא</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/words.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
